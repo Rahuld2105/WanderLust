@@ -3,12 +3,14 @@ function initMap() {
 
   mapboxgl.accessToken = mapToken;
 
-  const map = new mapboxgl.Map({
-    container: "map",
-    style: "mapbox://styles/mapbox/streets-v12",
-    center: coordinates,
-    zoom: 7
-  });
+const map = new mapboxgl.Map({
+  container: "map",
+  style: "mapbox://styles/mapbox/streets-v12",
+  center: coordinates,
+  zoom: 7,
+  interactive: window.innerWidth > 768 
+});
+
 
   map.addControl(new mapboxgl.NavigationControl(), "top-right");
   map.scrollZoom.disable();
