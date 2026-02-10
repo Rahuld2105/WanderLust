@@ -1,0 +1,145 @@
+<% layout("/layouts/boilerplate") %>
+  <div id="filters">
+    <div class="filter-item">
+      <a href="/listings?category=trending">
+        <i class="fa-solid fa-fire"></i>
+        <span>Trending</span>
+      </a>
+    </div>
+
+
+    <div class="filter-item">
+      <a href="/listings?category=rooms">
+        <i class="fa-solid fa-bed"></i>
+        <span>Rooms</span>
+      </a>
+    </div>
+
+    <div class="filter-item">
+      <a href="/listings?category=cities">
+        <i class="fa-solid fa-mountain-city"></i>
+        <span>Iconic Cities</span>
+      </a>
+    </div>
+
+    <div class="filter-item">
+      <a href="/listings?category=mountains">
+        <i class="fa-solid fa-mountain"></i>
+        <span>Mountains</span>
+      </a>
+    </div>
+
+    <div class="filter-item">
+      <a href="/listings?category=castles">
+        <i class="fa-brands fa-fort-awesome"></i>
+        <span>Castles</span>
+      </a>
+    </div>
+
+    <div class="filter-item">
+      <a href="/listings?category=pools">
+        <i class="fa-solid fa-person-swimming"></i>
+        <span>Amazing Pools</span>
+      </a>
+    </div>
+
+    <div class="filter-item">
+      <a href="/listings?category=camping">
+        <i class="fa-solid fa-campground"></i>
+        <span>Camping</span>
+      </a>
+    </div>
+
+    <div class="filter-item">
+      <a href="/listings?category=farms">
+        <i class="fa-solid fa-cow"></i>
+        <span>Farms</span>
+      </a>
+    </div>
+
+    <div class="filter-item">
+      <a href="/listings?category=arctic">
+        <i class="fa-solid fa-snowflake"></i>
+        <span>Arctic</span>
+      </a>
+    </div>
+
+
+    
+    <div class="price-toggle d-flex align-items-center gap-2">
+      <span class="text-muted small">Display total before taxes</span>
+
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="priceToggle">
+      </div>
+    </div>
+  </div>
+
+  <% if (Listings.length===0) { %>
+    <div class="col-12">
+      <p class="text-muted text-center">
+        No listings found. Try another destination.
+      </p>
+      <% } %>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 listings-container">
+          <% for(let Listing of Listings){ %>
+            <div class="col">
+              <a href="/listings/<%= Listing.id %>" class="listing-link">
+                <div class="card listing-card">
+                  <img src="<%= Listing.image.url %>" class="card-img-top" alt="Listing Image">
+
+                  <div class="card-body">
+                    <h5 class="card-title">
+                      <%= Listing.title %>
+                    </h5>
+                    <p class="card-text price-text" data-price="<%= Listing.price %>">
+                      ₹ <span class="price-value">
+                        <%= Listing.price.toLocaleString("en-IN") %>
+                      </span> / night
+                      <b class="tax-info"></b>
+                    </p>
+
+                    <span class="btn btn-primary btn-sm">More Info</span>
+                  </div>
+                </div>
+              </a>
+            </div>
+            <% } %>
+        </div>
+        <div class="back-link">
+          <% if (search || category) { %>
+            <a href="/listings" class="back-text">
+              ← Back to all listings
+            </a>
+            <% } %>
+        </div>
+
+
+
+        <script>
+          const priceToggle = document.getElementById("priceToggle");
+          const priceTexts = document.querySelectorAll(".price-text");
+
+          function updatePrices() {
+            for (const priceText of priceTexts) {
+              const basePrice = Number(priceText.dataset.price);
+              const priceValue = priceText.querySelector(".price-value");
+              const taxInfo = priceText.querySelector(".tax-info");
+
+              if (priceToggle.checked) {
+                
+                priceValue.innerText = basePrice.toLocaleString("en-IN");
+                taxInfo.style.display = "none";
+              } else {
+                
+                const totalPrice = Math.round(basePrice * 1.18);
+                priceValue.innerText = totalPrice.toLocaleString("en-IN");
+                taxInfo.style.display = "inline";
+              }
+            }
+          }
+
+          
+          updatePrices();
+          priceToggle.addEventListener("change", updatePrices);
+        </script>

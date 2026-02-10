@@ -1,0 +1,87 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+    <body>
+        <h2 class="form-heading">List Your Place</h2>
+
+        <form method="post" action="/listings/<%= editList._id %>?_method=patch" class="needs-validation" novalidate
+            enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" id="title" name="listing[title]" value="<%= editList.title %>" class="form-control"
+                    required>
+                <div class="invalid-feedback">
+                    Please enter a title.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" name="listing[description]" rows="4" class="form-control"
+                    required><%= editList.description %></textarea>
+                <div class="invalid-feedback">
+                    Please enter a description.
+                </div>
+            </div>
+            <p class="mt-3 mb-1 fw-semibold text-muted">Current Image</p>
+
+            <img src="<%= editList.image.url %>" class="edit-image-preview" alt="Current listing image" />
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Image</label>
+                <input type="file" id="image" name="listing[image]" class="form-control">
+                <div class="invalid-feedback">
+                    Please enter new image.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="price" class="form-label">Price</label>
+                <input type="number" id="price" name="listing[price]" value="<%= editList.price %>" class="form-control"
+                    required>
+                <div class="invalid-feedback">
+                    Please enter a price.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" id="location" name="listing[location]" value="<%= editList.location %>"
+                    class="form-control" required>
+                <div class="invalid-feedback">
+                    Please enter a location.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" id="country" name="listing[country]" value="<%= editList.country %>"
+                    class="form-control" required>
+                <div class="invalid-feedback">
+                    Please enter a country.
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <select id="category" name="listing[category]" class="form-select" required>
+                    <option value="">Select category</option>
+                    <option value="trending">Trending</option>
+                    <option value="rooms">Rooms</option>
+                    <option value="cities">Iconic Cities</option>
+                    <option value="mountains">Mountains</option>
+                    <option value="castles">Castles</option>
+                    <option value="pools">Amazing Pools</option>
+                    <option value="camping">Camping</option>
+                    <option value="farms">Farms</option>
+                    <option value="arctic">Arctic</option>
+                </select>
+                <div class="invalid-feedback">
+                    Please select a category.
+                </div>
+            </div>
+
+            <button class="btn btn-primary">Edit</button>
+        </form>
+    </body>
+
+    </html>

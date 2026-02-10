@@ -1,0 +1,84 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+    <body>
+        <h1 class="page-title">Adding new place</h1>
+
+        <form method="post" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" id="title" name="listing[title]" class="form-control" placeholder="Enter the title"
+                    required>
+                <div class="invalid-feedback">
+                    Please enter a title.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label ">Description</label>
+                <input type="text" id="description" name="listing[description]" class="form-control"
+                    placeholder="Enter the description" required>
+                <div class="invalid-feedback">
+                    Please enter a description.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Image</label>
+                <input type="file" id="image" name="listing[image]" class="form-control">
+                <div class="invalid-feedback">
+                    Upload image
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="price" class="form-label">Price</label>
+                <input type="number" id="price" name="listing[price]" class="form-control" placeholder="Enter the price"
+                    required>
+                <div class="invalid-feedback">
+                    Please enter a price.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" id="location" name="listing[location]" class="form-control"
+                    placeholder="Enter the location" required>
+                <div class="invalid-feedback">
+                    Please enter a location.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" id="country" name="listing[country]" class="form-control"
+                    placeholder="Enter the country" required>
+                <div class="invalid-feedback">
+                    Please enter a country.
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <select id="category" name="listing[category]" class="form-select" required>
+                    <option value="">Select category</option>
+                    <option value="trending">Trending</option>
+                    <option value="rooms">Rooms</option>
+                    <option value="cities">Iconic Cities</option>
+                    <option value="mountains">Mountains</option>
+                    <option value="castles">Castles</option>
+                    <option value="pools">Amazing Pools</option>
+                    <option value="camping">Camping</option>
+                    <option value="farms">Farms</option>
+                    <option value="arctic">Arctic</option>
+                </select>
+                <div class="invalid-feedback">
+                    Please select a category.
+                </div>
+            </div>
+
+
+            <button class="btn btn-primary">Submit</button>
+        </form>
+    </body>
+
+    </html>

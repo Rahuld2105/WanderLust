@@ -1,0 +1,106 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="row justify-content-center align-items-center min-vh-100">
+  <div class="col-md-6 col-lg-5">
+
+    <div class="card shadow-sm login-card">
+      <div class="card-body p-4">
+
+        <h3 class="text-center fw-bold mb-2">Create Account</h3>
+        <p class="text-center text-muted mb-4">
+          Register to get started
+        </p>
+
+        <!-- Server-side error -->
+        <% if (error && error.length) { %>
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        <% } %>
+
+        <form action="/register" method="POST" class="needs-validation" novalidate>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              placeholder="Enter email"
+              required
+            >
+            <div class="invalid-feedback">
+              Please enter a valid email address.
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input
+              type="text"
+              class="form-control"
+              id="username"
+              name="username"
+              placeholder="Choose a username"
+              required
+            >
+            <div class="invalid-feedback">
+              Username is required.
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              placeholder="Create password"
+              required
+            >
+            <div class="invalid-feedback">
+              Password is required.
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input
+              type="password"
+              class="form-control"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Confirm password"
+              required
+            >
+            <div class="invalid-feedback">
+              Please confirm your password.
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">
+              Register
+            </button>
+          </div>
+
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+          Already registered?
+          <a href="/login">Login</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-4 text-danger">
+                <%= err.statusCode || 500 %>
+            </h1>
+
+            <h3 class="mb-3">
+                <%= err.message || "Something went wrong" %>
+            </h3>
+
+            <p class="text-muted">
+                The page you are looking for doesn’t exist or an unexpected error occurred.
+            </p>
+
+            <a href="/listings" class="btn btn-primary mt-3">
+                Back to Listings
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,134 @@
+<% layout("/layouts/boilerplate") %>
+<script>
+  const mapToken = "<%= process.env.MAP_TOKEN %>";
+  const coordinates = <%- JSON.stringify(List.geometry.coordinates) %>;
+</script>
+
+
+  <body>
+    <div class="container my-5">
+      
+      
+      <div class="listing-wrapper">
+        <div class="card listing-show-card mx-auto">
+          <img src="<%= List.image.url %>" class="card-img-top" alt="Listing Image">
+          <% if (List.owner) { %>
+            <small class="text-muted">
+              Hosted by <strong>@<%= List.owner.username %></strong>
+            </small>
+            <% } else { %>
+              <small class="text-muted">
+                Hosted by <strong>RahulDhadade</strong>
+              </small>
+              <% } %>
+
+
+                <div class="card-body">
+                  <h3 class="card-title mb-3">
+                    <%= List.title %>
+                  </h3>
+
+                  <p class="card-text">
+                    <strong>Description:</strong><br>
+                    <%= List.description %>
+                  </p>
+
+                  <p class="card-text">
+                    <strong>Price:</strong>
+                    ₹ <%= List.price.toLocaleString("en-IN") %>
+                  </p>
+
+                  <p class="card-text">
+                    <strong>Location:</strong>
+                    <%= List.location %>, <%= List.country %>
+                  </p>
+
+                  <% if (currentUser && List.owner && currentUser._id.equals(List.owner._id)) { %>
+                    <div class="listing-actions">
+                      <a href="/listings/<%= List.id %>/edit" class="btn btn-primary btn-sm action-btn">
+                        Edit
+                      </a>
+
+                      <form method="post" action="/listings/<%= List.id %>?_method=DELETE" class="action-form">
+                        <button type="submit" class="btn btn-danger btn-sm action-btn">
+                          Delete
+                        </button>
+                      </form>
+                    </div>
+                    <% } %>
+                </div>
+        </div>
+      </div>
+
+      
+      <div class="map-wrapper">
+        <div id="map"></div>
+      </div>
+
+    </div>
+
+    
+    <div class="review-section container">
+      <% if (currentUser) { %>
+        <h4 class="review-heading">Write a Review</h4>
+
+        <div class="review-card">
+          <form class="review-form needs-validation" method="post" action="/listings/<%= List._id %>/review" novalidate>
+
+            <div class="mb-3">
+              <fieldset class="starability-heart">
+                <legend class="form-label mb-2">Rating</legend>
+
+                <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" />
+
+                <input type="radio" id="rate1" name="review[rating]" value="1" required />
+                <label for="rate1">1 star</label>
+
+                <input type="radio" id="rate2" name="review[rating]" value="2" />
+                <label for="rate2">2 stars</label>
+
+                <input type="radio" id="rate3" name="review[rating]" value="3" />
+                <label for="rate3">3 stars</label>
+
+                <input type="radio" id="rate4" name="review[rating]" value="4" />
+                <label for="rate4">4 stars</label>
+
+                <input type="radio" id="rate5" name="review[rating]" value="5" />
+                <label for="rate5">5 stars</label>
+              </fieldset>
+            </div>
+
+            <div class="mb-3">
+              <label for="comment" class="form-label">Comment</label>
+              <textarea name="review[comment]" id="comment" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <button class="btn btn-primary review-btn">Submit Review</button>
+          </form>
+        </div>
+        <% } %>
+    </div>
+
+    <p class="reviews-title">All Reviews</p>
+
+    <ul class="reviews-grid">
+      <% for (let review of List.review) { %>
+        <li class="review-item">
+          <p class="review-author">
+            <%= review.author.username %>
+          </p>
+          <p class="review-comment">
+            <%= review.comment %>
+          </p>
+
+          <div class="starability-result" data-rating="<%= review.rating %>"></div>
+
+          <form method="post" action="/listings/<%= List._id %>/review/<%= review._id %>?_method=DELETE">
+            <button class="review-delete-btn">Delete</button>
+          </form>
+        </li>
+        <% } %>
+    </ul>
+
+    <script src="/js/map.js"></script>
+  </body>
