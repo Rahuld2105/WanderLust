@@ -92,6 +92,10 @@ async function main() {
 app.listen(port, () => {
   console.log("app is listening to port no 8080");
 });
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
+
 
 
 app.use("/listings",listingsRoute);
